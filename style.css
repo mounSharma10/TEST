@@ -1,0 +1,287 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --body-color: #f2e4d0;
+  --orange-color: #e58e00;
+  --border-color: #bebebe;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: #f4e9d8;
+  font-optical-sizing: auto;
+}
+section {
+  padding: 40px;
+}
+
+.home {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.main-Img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  color: white;
+}
+
+.content h1 {
+  font-size: 7rem;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  /* font-family: "Chango", sans-serif; */
+   font-family: "Rubik Dirt", system-ui;
+}
+
+.content p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  /* font-family: "Chango", sans-serif; */
+   font-family: "Rubik Dirt", system-ui;
+}
+
+.content button {
+  background: var(--orange-color);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+  /* font-family: "Chango", sans-serif; */
+  font-family: "Rubik Dirt", system-ui;
+}
+
+.content button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 10px rgba(255, 140, 0, 0.6);
+  background: linear-gradient(45deg, var(--orange-color), #ff6f00);
+}
+
+
+@media (max-width: 1024px) {
+  .content h1 {
+    font-size: 4rem;
+  }
+
+  .content p {
+    font-size: 0.9rem;
+  }
+
+  .content button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .home {
+    height: auto;
+    padding: 10px;
+  }
+
+  .home-box {
+    height: auto;
+  }
+
+  .content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .content h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .content p {
+    font-size: 0.85rem;
+  }
+
+  .content button {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content p {
+    font-size: 0.8rem;
+  }
+
+  .content button {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Ingredients */
+
+.content button:hover {
+  background: var(--orange-color);
+}
+
+.heading {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.8rem;
+}
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 15px 30px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  color: #222;
+}
+
+.checkbox input {
+  display: none;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--orange-color);
+  border-radius: 3px;
+  margin-right: 8px;
+  background: #fff;
+  display: inline-block;
+  position: relative;
+  transition: 0.2s;
+}
+
+.checkbox input:checked + .checkmark {
+  background: var(--orange-color);
+}
+
+@media (max-width: 1024px) {
+  .ingredients {
+    grid-template-columns: repeat(3, auto);
+    gap: 12px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ingredients {
+    grid-template-columns: repeat(2, auto);
+    gap: 10px 15px;
+  }
+
+  .heading {
+    font-size: 1.5rem;
+  }
+
+  .checkbox {
+    font-size: 14px;
+  }
+}
+
+/* cards */
+
+.cooking-steps {
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.steps-title {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #222;
+}
+
+.steps-container {
+  display: flex;
+  gap: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 10px;
+}
+
+.steps-container::-webkit-scrollbar {
+  display: none;
+}
+
+.step-card {
+  background: var(--body-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  max-width: 220px;
+  min-width: 180px;
+  flex: 1;
+  transition: 0.3s ease-in-out;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.step-image:hover {
+  transform: translateY(-25%);
+  box-shadow: rgba(226, 196, 63, 0.25) 0px 13px 47px -5px,
+    rgba(180, 71, 71, 0.3) 0px 8px 16px -8px;
+}
+
+.step-image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  transition: 0.3s ease-in-out;
+}
+
+.step-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.step-text {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+}
